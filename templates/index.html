@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CertifyMe UI</title>
+</head>
+<body>
+
+<h1>CertifyMe Backend UI</h1>
+
+<h2>Create Opportunity</h2>
+
+<form id="form">
+    <input id="name" placeholder="Name"><br><br>
+    <input id="category" placeholder="Category"><br><br>
+    <input id="duration" placeholder="Duration"><br><br>
+    <input id="start_date" placeholder="Start Date"><br><br>
+    <input id="description" placeholder="Description"><br><br>
+    <input id="skills" placeholder="Skills"><br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<pre id="result"></pre>
+
+<script>
+document.getElementById("form").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    let data = {
+        name: document.getElementById("name").value,
+        category: document.getElementById("category").value,
+        duration: document.getElementById("duration").value,
+        start_date: document.getElementById("start_date").value,
+        description: document.getElementById("description").value,
+        skills: document.getElementById("skills").value,
+        max_applicants: 10
+    };
+
+    let response = await fetch("/opportunity", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    let result = await response.json();
+    document.getElementById("result").innerText = JSON.stringify(result);
+});
+</script>
+
+</body>
+</html>
